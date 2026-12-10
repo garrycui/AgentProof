@@ -12,8 +12,17 @@ Work in progress. Done so far:
 
 Next: ERPNext seeding scripts, grader, agent, baseline measurement, behavior stress tests.
 
+## Quick start (local)
+
+1. `infra/start_erpnext.sh` starts ERPNext v16 in Docker (first start about 10 minutes).
+2. Run the setup wizard and `infra/setup_erpnext.py` (see comments inside).
+3. See `TASKS.md` for what is built and what is next.
+
 ## Layout
 
+- `docs/` design and failure-mode register.
+- `infra/` ERPNext start and setup scripts (untested end to end).
+- `TASKS.md` ordered next steps.
 - `policies/` rule files (skills) the agent loads, one per process. First matching rule wins.
 - `golden/*-cases.json` machine-readable cases; `golden/GOLDEN-SET-REVIEW.md` human review table.
 - `golden/build_golden.py` rebuilds the cases and checks each expected result against a reference implementation of the rules.
