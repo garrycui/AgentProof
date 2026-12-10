@@ -1,0 +1,9 @@
+Setup wizard: already done
+Verification (read back from ERPNext):
+  [ok] Company: ('NF', 'USD', 'United States')
+  [ok] Buying Settings.maintain_same_rate: 0
+  [ok] Accounts Settings.over_billing_allowance: 2.0
+  [ok] Fiscal Year: 3/3 present
+  [ok] Territory: 3/3 present
+  [ok] Tag: 19/19 present
+Setup complete.

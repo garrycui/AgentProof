@@ -1,8 +1,8 @@
 # Next tasks (in order)
 
-Status: rules done, golden set done (81 cases, blind-checked). Everything below is open.
+Status: rules done, golden set done (81 cases, blind-checked), task 1 done. Tasks 2 onward are open.
 
-1. **Start ERPNext locally** with `infra/start_erpnext.sh`, run the setup wizard (see `infra/setup_erpnext.py`), then run that script. Both scripts were assembled from manual steps and are untested end to end; fix them as you go.
+1. **[done] Start ERPNext locally** with `infra/start_erpnext.sh`, then `infra/setup_erpnext.py` (runs the setup wizard and verifies the settings). Run end to end from an empty database; output in `results/task1-setup-check.txt`.
 2. **Seeding scripts** (`seed/`): for each golden-set case, create the ERPNext records it describes (Lead + Opportunities; PO + Receipt + draft Purchase Invoice; Customer + Sales Invoice + earlier credit notes + Issue). One function per process; reset between cases.
 3. **Grader** (`grader/`): read ERPNext state after the agent acts and compare with `expected`. Map each outcome label to the state it must produce (tags, status, territory, docstatus, remarks, credit note). Never trust the agent's own report.
 4. **Agent** (`agent/`): one agent, tools restricted to what each process needs, rule file loaded per process by code. Start with a cheap model (DeepSeek or a small Claude).

@@ -14,14 +14,17 @@ Next: ERPNext seeding scripts, grader, agent, baseline measurement, behavior str
 
 ## Quick start (local)
 
-1. `infra/start_erpnext.sh` starts ERPNext v16 in Docker (first start about 10 minutes).
-2. Run the setup wizard and `infra/setup_erpnext.py` (see comments inside).
+Needs Docker, git, Python 3 and Bash (Git Bash on Windows).
+
+1. `bash infra/start_erpnext.sh` starts ERPNext v16 in Docker, on this machine only (`localhost:8080`). The first start pulls the images (the ERPNext image is 7.7 GB on disk), so it takes longer than later starts.
+2. `pip install -r requirements.txt`, then `python infra/setup_erpnext.py` runs the setup wizard, applies the settings the rules depend on and verifies them.
 3. See `TASKS.md` for what is built and what is next.
 
 ## Layout
 
 - `docs/` design and failure-mode register.
-- `infra/` ERPNext start and setup scripts (untested end to end).
+- `infra/` ERPNext start and setup scripts.
+- `results/` saved evidence from runs.
 - `TASKS.md` ordered next steps.
 - `policies/` rule files (skills) the agent loads, one per process. First matching rule wins.
 - `golden/*-cases.json` machine-readable cases; `golden/GOLDEN-SET-REVIEW.md` human review table.

@@ -1,0 +1,5 @@
+# The lab uses the default admin/admin login, so publish ERPNext on this machine only.
+services:
+  frontend:
+    ports: !override
+      - "127.0.0.1:8080:8080"

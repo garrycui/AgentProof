@@ -1,0 +1,4 @@
+infra/frappe_docker/
+.env
+*.env
+__pycache__/

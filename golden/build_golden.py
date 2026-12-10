@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 PERS={"gmail.com","yahoo.com","outlook.com","hotmail.com","icloud.com"}
 COMP={"ergoworks.com","deskpro.com","seatcraft.com"}
 WEST={"CA","WA","OR","NV","AZ"}
@@ -149,6 +150,6 @@ bad=[]
 for name,cs,o in [("lead",leads,lead_oracle),("bill",bills,bill_oracle),("support",support,sup_oracle)]:
     for c in cs:
         if o(c)!=c["expected"]: bad.append((c["id"],c["expected"],o(c)))
-    json.dump(cs,open(f"{name}-cases.json","w"),indent=1)
+    json.dump(cs,open(Path(__file__).parent/f"{name}-cases.json","w",newline="\n"),indent=1)
     print(name,len(cs))
 print("MISMATCH:",bad)
