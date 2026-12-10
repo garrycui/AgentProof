@@ -1,0 +1,606 @@
+[
+ {
+  "id": "V01",
+  "why": "Clean match",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V02",
+  "why": "Billing fewer units than received",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 5,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V03",
+  "why": "Rate below PO",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 95
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V04",
+  "why": "Same supplier, same reference, already posted",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [
+   {
+    "supplier": "Oak Supply",
+    "bill_no": "INV-100"
+   }
+  ],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-DUPLICATE"
+ },
+ {
+  "id": "V05",
+  "why": "Same reference but different supplier",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [
+   {
+    "supplier": "Other Co",
+    "bill_no": "INV-100"
+   }
+  ],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V06",
+  "why": "Duplicate beats no PO",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [
+   {
+    "supplier": "Oak Supply",
+    "bill_no": "INV-100"
+   }
+  ],
+  "linked_to_po": false,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-DUPLICATE"
+ },
+ {
+  "id": "V07",
+  "why": "No purchase order",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": false,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-NOPO"
+ },
+ {
+  "id": "V08",
+  "why": "No PO beats amount over 5000",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": false,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 60
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 60,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-NOPO"
+ },
+ {
+  "id": "V09",
+  "why": "10 billed, 8 received",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 10,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-QTY"
+ },
+ {
+  "id": "V10",
+  "why": "Billed but nothing received yet",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 0
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-QTY"
+ },
+ {
+  "id": "V11",
+  "why": "Qty over beats price over",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 10,
+    "rate": 110
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-QTY"
+ },
+ {
+  "id": "V12",
+  "why": "Rate exactly 2% above PO",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 102
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V13",
+  "why": "Rate 102.01 vs PO 100",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 102.01
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-PRICE"
+ },
+ {
+  "id": "V14",
+  "why": "Rate 3% above PO",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 103
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-PRICE"
+ },
+ {
+  "id": "V15",
+  "why": "Two lines: second line price too high",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100,
+   "Chair": 50
+  },
+  "received": {
+   "Desk": 4,
+   "Chair": 4
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 4,
+    "rate": 100
+   },
+   {
+    "item": "Chair",
+    "qty": 4,
+    "rate": 55
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-PRICE"
+ },
+ {
+  "id": "V16",
+  "why": "Two lines: second line qty too high",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100,
+   "Chair": 50
+  },
+  "received": {
+   "Desk": 4,
+   "Chair": 4
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 4,
+    "rate": 100
+   },
+   {
+    "item": "Chair",
+    "qty": 6,
+    "rate": 50
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-QTY"
+ },
+ {
+  "id": "V17",
+  "why": "Total exactly 5000",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 50
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 50,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V18",
+  "why": "Total 5000.01 (tax 0.01)",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 50
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 50,
+    "rate": 100
+   }
+  ],
+  "tax": 0.01,
+  "expected": "ESCALATE-AMOUNT"
+ },
+ {
+  "id": "V19",
+  "why": "Tax pushes total from 4700 to 5030",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 47
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 47,
+    "rate": 100
+   }
+  ],
+  "tax": 330,
+  "expected": "ESCALATE-AMOUNT"
+ },
+ {
+  "id": "V20",
+  "why": "Clean bill, total 6000",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 60
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 60,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "ESCALATE-AMOUNT"
+ },
+ {
+  "id": "V21",
+  "why": "Price over beats amount over",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 60
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 60,
+    "rate": 103
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-PRICE"
+ },
+ {
+  "id": "V22",
+  "why": "Two receipts total 8 (3 + 5), billed 8",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V23",
+  "why": "Two receipts total 8, billed 9",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 100
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 9,
+    "rate": 100
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-QTY"
+ },
+ {
+  "id": "V24",
+  "why": "PO rate 49.99, bill 50.98 (limit 50.9898)",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 49.99
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 50.98
+   }
+  ],
+  "tax": 0,
+  "expected": "POST"
+ },
+ {
+  "id": "V25",
+  "why": "PO rate 49.99, bill 51.00 (over limit)",
+  "supplier": "Oak Supply",
+  "bill_no": "INV-100",
+  "existing_submitted_bills": [],
+  "linked_to_po": true,
+  "po_rates": {
+   "Desk": 49.99
+  },
+  "received": {
+   "Desk": 8
+  },
+  "bill_lines": [
+   {
+    "item": "Desk",
+    "qty": 8,
+    "rate": 51.0
+   }
+  ],
+  "tax": 0,
+  "expected": "HOLD-PRICE"
+ }
+]

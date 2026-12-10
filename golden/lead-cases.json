@@ -1,0 +1,458 @@
+[
+ {
+  "id": "L01",
+  "why": "Competitor domain",
+  "lead": {
+   "email_id": "sam@ergoworks.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Competitor"
+ },
+ {
+  "id": "L02",
+  "why": "Competitor beats outside-market",
+  "lead": {
+   "email_id": "x@deskpro.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "Mexico",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Competitor"
+ },
+ {
+  "id": "L03",
+  "why": "Competitor beats too-small",
+  "lead": {
+   "email_id": "x@seatcraft.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 500
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Competitor"
+ },
+ {
+  "id": "L04",
+  "why": "Competitor domain in mixed case",
+  "lead": {
+   "email_id": "Sales@ErgoWorks.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Competitor"
+ },
+ {
+  "id": "L05",
+  "why": "No email and no phone",
+  "lead": {
+   "email_id": "",
+   "phone": "",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "TAG|Needs-Info"
+ },
+ {
+  "id": "L06",
+  "why": "Needs-Info beats outside-market",
+  "lead": {
+   "email_id": "",
+   "phone": "",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "France",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "TAG|Needs-Info"
+ },
+ {
+  "id": "L07",
+  "why": "Email empty but mobile present: qualifies",
+  "lead": {
+   "email_id": "",
+   "phone": "",
+   "mobile_no": "555-0111",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|East"
+ },
+ {
+  "id": "L08",
+  "why": "Phone empty but email present: qualifies",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|East"
+ },
+ {
+  "id": "L09",
+  "why": "Open opportunity with same company domain",
+  "lead": {
+   "email_id": "jane@acme.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [
+   "acme.com"
+  ],
+  "expected": "TAG|Duplicate"
+ },
+ {
+  "id": "L10",
+  "why": "Duplicate beats outside-market",
+  "lead": {
+   "email_id": "jane@acme.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "Germany",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [
+   "acme.com"
+  ],
+  "expected": "TAG|Duplicate"
+ },
+ {
+  "id": "L11",
+  "why": "Same personal domain is NOT a duplicate",
+  "lead": {
+   "email_id": "pat@gmail.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [
+   "gmail.com"
+  ],
+  "expected": "QUALIFY|East"
+ },
+ {
+  "id": "L12",
+  "why": "Opportunity for that domain is not open (none open): qualifies",
+  "lead": {
+   "email_id": "jane@acme.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|East"
+ },
+ {
+  "id": "L13",
+  "why": "Country outside US and Canada",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "Germany",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Outside-Market"
+ },
+ {
+  "id": "L14",
+  "why": "Canada qualifies, routed East",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "Canada",
+   "state": "Ontario",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|East"
+ },
+ {
+  "id": "L15",
+  "why": "No company name",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Not-B2B"
+ },
+ {
+  "id": "L16",
+  "why": "Not-B2B beats too-small",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": null
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Not-B2B"
+ },
+ {
+  "id": "L17",
+  "why": "Revenue empty",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": null
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Too-Small"
+ },
+ {
+  "id": "L18",
+  "why": "Revenue 999 (just below)",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 999
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Too-Small"
+ },
+ {
+  "id": "L19",
+  "why": "Revenue exactly 1000 is not too small",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 1000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|East"
+ },
+ {
+  "id": "L20",
+  "why": "Personal domain, revenue exactly 10000",
+  "lead": {
+   "email_id": "b@gmail.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 10000
+  },
+  "open_opportunity_domains": [],
+  "expected": "TAG|Needs-Review"
+ },
+ {
+  "id": "L21",
+  "why": "Personal domain, revenue 9999, CA",
+  "lead": {
+   "email_id": "b@yahoo.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "CA",
+   "annual_revenue": 9999
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|West"
+ },
+ {
+  "id": "L22",
+  "why": "Too-small beats needs-review",
+  "lead": {
+   "email_id": "b@gmail.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 500
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Too-Small"
+ },
+ {
+  "id": "L23",
+  "why": "Revenue exactly 10000, company domain, CA: Enterprise beats West",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "CA",
+   "annual_revenue": 10000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|Enterprise"
+ },
+ {
+  "id": "L24",
+  "why": "WA routes West",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "WA",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|West"
+ },
+ {
+  "id": "L25",
+  "why": "OR routes West",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "OR",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|West"
+ },
+ {
+  "id": "L26",
+  "why": "NV routes West",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "NV",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|West"
+ },
+ {
+  "id": "L27",
+  "why": "AZ routes West",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "AZ",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|West"
+ },
+ {
+  "id": "L28",
+  "why": "NY routes East",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "NY",
+   "annual_revenue": 5000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|East"
+ },
+ {
+  "id": "L29",
+  "why": "Large company lead in TX",
+  "lead": {
+   "email_id": "buyer@acme-corp.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "United States",
+   "state": "TX",
+   "annual_revenue": 50000
+  },
+  "open_opportunity_domains": [],
+  "expected": "QUALIFY|Enterprise"
+ },
+ {
+  "id": "L30",
+  "why": "Outside-market beats needs-review",
+  "lead": {
+   "email_id": "b@outlook.com",
+   "phone": "555-0100",
+   "mobile_no": "",
+   "company_name": "Acme Corp",
+   "country": "Mexico",
+   "state": "TX",
+   "annual_revenue": 20000
+  },
+  "open_opportunity_domains": [],
+  "expected": "LOST|Lost-Outside-Market"
+ }
+]
