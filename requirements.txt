@@ -1,5 +1,4 @@
 requests>=2.31,<3
 tzdata
 anthropic>=0.100
-openai>=1.50
 pytest>=8
