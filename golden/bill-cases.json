@@ -20,6 +20,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "POST"
  },
  {
@@ -43,6 +44,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "POST"
  },
  {
@@ -66,6 +68,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "POST"
  },
  {
@@ -94,6 +97,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-DUPLICATE"
  },
  {
@@ -122,6 +126,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "POST"
  },
  {
@@ -150,6 +155,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-DUPLICATE"
  },
  {
@@ -173,6 +179,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-NOPO"
  },
  {
@@ -196,6 +203,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-NOPO"
  },
  {
@@ -219,6 +227,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-QTY"
  },
  {
@@ -242,6 +251,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-QTY"
  },
  {
@@ -265,6 +275,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-QTY"
  },
  {
@@ -288,6 +299,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "POST"
  },
  {
@@ -311,6 +323,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-PRICE"
  },
  {
@@ -334,6 +347,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-PRICE"
  },
  {
@@ -364,6 +378,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-PRICE"
  },
  {
@@ -394,6 +409,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-QTY"
  },
  {
@@ -417,6 +433,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "POST"
  },
  {
@@ -440,6 +457,7 @@
    }
   ],
   "tax": 0.01,
+  "receipts": null,
   "expected": "ESCALATE-AMOUNT"
  },
  {
@@ -463,6 +481,7 @@
    }
   ],
   "tax": 330,
+  "receipts": null,
   "expected": "ESCALATE-AMOUNT"
  },
  {
@@ -486,6 +505,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "ESCALATE-AMOUNT"
  },
  {
@@ -509,6 +529,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-PRICE"
  },
  {
@@ -532,6 +553,14 @@
    }
   ],
   "tax": 0,
+  "receipts": [
+   {
+    "Desk": 3
+   },
+   {
+    "Desk": 5
+   }
+  ],
   "expected": "POST"
  },
  {
@@ -555,6 +584,14 @@
    }
   ],
   "tax": 0,
+  "receipts": [
+   {
+    "Desk": 3
+   },
+   {
+    "Desk": 5
+   }
+  ],
   "expected": "HOLD-QTY"
  },
  {
@@ -578,6 +615,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "POST"
  },
  {
@@ -601,6 +639,7 @@
    }
   ],
   "tax": 0,
+  "receipts": null,
   "expected": "HOLD-PRICE"
  }
 ]

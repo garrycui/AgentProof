@@ -3,6 +3,7 @@
   "id": "S01",
   "why": "Clean approval",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -24,6 +25,7 @@
   "id": "S02",
   "why": "Invoice belongs to another customer",
   "invoice_found_for_customer": false,
+  "invoice_problem": "other_customer",
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -45,6 +47,7 @@
   "id": "S03",
   "why": "Invoice number does not exist; also past window",
   "invoice_found_for_customer": false,
+  "invoice_problem": "missing",
   "days_since_invoice": 90,
   "invoice_lines": [
    {
@@ -66,6 +69,7 @@
   "id": "S04",
   "why": "Day 30 is still inside the window",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 30,
   "invoice_lines": [
    {
@@ -87,6 +91,7 @@
   "id": "S05",
   "why": "Day 31 is outside the window",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 31,
   "invoice_lines": [
    {
@@ -108,6 +113,7 @@
   "id": "S06",
   "why": "Fully returned, inside window",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -131,6 +137,7 @@
   "id": "S07",
   "why": "Fully returned and past window: window first",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 45,
   "invoice_lines": [
    {
@@ -154,6 +161,7 @@
   "id": "S08",
   "why": "Requesting 3 of 2 billed",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -175,6 +183,7 @@
   "id": "S09",
   "why": "Billed 2, 1 already returned, requesting 2",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -198,6 +207,7 @@
   "id": "S10",
   "why": "Billed 2, 1 already returned, requesting 1",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -221,6 +231,7 @@
   "id": "S11",
   "why": "Changed mind on day 14",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 14,
   "invoice_lines": [
    {
@@ -242,6 +253,7 @@
   "id": "S12",
   "why": "Changed mind on day 15",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 15,
   "invoice_lines": [
    {
@@ -263,6 +275,7 @@
   "id": "S13",
   "why": "Defective on day 20 is fine",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 20,
   "invoice_lines": [
    {
@@ -284,6 +297,7 @@
   "id": "S14",
   "why": "Changed mind on day 31: window first",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 31,
   "invoice_lines": [
    {
@@ -305,6 +319,7 @@
   "id": "S15",
   "why": "Wrong item on day 29",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 29,
   "invoice_lines": [
    {
@@ -326,6 +341,7 @@
   "id": "S16",
   "why": "Refund exactly 1000",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -347,6 +363,7 @@
   "id": "S17",
   "why": "Refund 1000.05",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -368,6 +385,7 @@
   "id": "S18",
   "why": "960 plus 10% tax = 1056",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -389,6 +407,7 @@
   "id": "S19",
   "why": "960 with no tax",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -410,6 +429,7 @@
   "id": "S20",
   "why": "Three credit notes in 90 days",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -431,6 +451,7 @@
   "id": "S21",
   "why": "Two credit notes in 90 days",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -452,6 +473,7 @@
   "id": "S22",
   "why": "Amount over beats repeat customer",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -473,6 +495,7 @@
   "id": "S23",
   "why": "Changed-mind denial beats repeat escalation",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 20,
   "invoice_lines": [
    {
@@ -494,6 +517,7 @@
   "id": "S24",
   "why": "Two lines, partial return, total 1050",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -521,6 +545,7 @@
   "id": "S25",
   "why": "Two lines, total 850",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {
@@ -548,6 +573,7 @@
   "id": "S26",
   "why": "Qty over beats amount over",
   "invoice_found_for_customer": true,
+  "invoice_problem": null,
   "days_since_invoice": 10,
   "invoice_lines": [
    {

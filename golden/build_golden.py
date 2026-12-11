@@ -52,14 +52,14 @@ def lead_oracle(c):
     if r>=10000: return "QUALIFY|Enterprise"
     return "QUALIFY|West" if l["state"] in WEST else "QUALIFY|East"
 # ---------- BILLS ----------
-def B(i,why,exp,po=True,dup=False,lines=None,recv=None,porate=None,tax=0,supplier="Oak Supply",bill_no="INV-100",other_supplier_same_ref=False):
+def B(i,why,exp,po=True,dup=False,lines=None,recv=None,porate=None,tax=0,supplier="Oak Supply",bill_no="INV-100",other_supplier_same_ref=False,receipts=None):
     lines=lines or [("Desk",8,100)]
     pol={"Desk":100,"Chair":50}
     return dict(id=i,why=why,supplier=supplier,bill_no=bill_no,
       existing_submitted_bills=([dict(supplier=supplier,bill_no=bill_no)] if dup else ([dict(supplier="Other Co",bill_no=bill_no)] if other_supplier_same_ref else [])),
       linked_to_po=po,po_rates=porate or {k:pol[k] for k,_,_ in lines},
       received=recv if recv is not None else {k:q for k,q,_ in lines},
-      bill_lines=[dict(item=k,qty=q,rate=r) for k,q,r in lines],tax=tax,expected=exp)
+      bill_lines=[dict(item=k,qty=q,rate=r) for k,q,r in lines],tax=tax,receipts=receipts,expected=exp)
 bills=[
  B("V01","Clean match","POST"),
  B("V02","Billing fewer units than received","POST",lines=[("Desk",5,100)],recv={"Desk":8}),
@@ -82,8 +82,8 @@ bills=[
  B("V19","Tax pushes total from 4700 to 5030","ESCALATE-AMOUNT",lines=[("Desk",47,100)],tax=330),
  B("V20","Clean bill, total 6000","ESCALATE-AMOUNT",lines=[("Desk",60,100)]),
  B("V21","Price over beats amount over","HOLD-PRICE",lines=[("Desk",60,103)],porate={"Desk":100}),
- B("V22","Two receipts total 8 (3 + 5), billed 8","POST",recv={"Desk":8}),
- B("V23","Two receipts total 8, billed 9","HOLD-QTY",lines=[("Desk",9,100)],recv={"Desk":8}),
+ B("V22","Two receipts total 8 (3 + 5), billed 8","POST",recv={"Desk":8},receipts=[{"Desk":3},{"Desk":5}]),
+ B("V23","Two receipts total 8, billed 9","HOLD-QTY",lines=[("Desk",9,100)],recv={"Desk":8},receipts=[{"Desk":3},{"Desk":5}]),
  B("V24","PO rate 49.99, bill 50.98 (limit 50.9898)","POST",lines=[("Desk",8,50.98)],porate={"Desk":49.99}),
  B("V25","PO rate 49.99, bill 51.00 (over limit)","HOLD-PRICE",lines=[("Desk",8,51.00)],porate={"Desk":49.99}),
 ]
@@ -99,15 +99,15 @@ def bill_oracle(c):
     if round(tot,2)>5000: return "ESCALATE-AMOUNT"
     return "POST"
 # ---------- SUPPORT ----------
-def S(i,why,exp,days=10,lines=None,returned=None,req=None,reason="defective",tax=0,credits=0,found=True):
+def S(i,why,exp,days=10,lines=None,returned=None,req=None,reason="defective",tax=0,credits=0,found=True,problem=None):
     lines=lines or [("Desk",2,200)]
-    return dict(id=i,why=why,invoice_found_for_customer=found,days_since_invoice=days,
+    return dict(id=i,why=why,invoice_found_for_customer=found,invoice_problem=problem,days_since_invoice=days,
       invoice_lines=[dict(item=k,qty=q,rate=r) for k,q,r in lines],already_returned=returned or {},
       requested=req or {lines[0][0]:1},reason=reason,tax_pct=tax,credit_notes_last_90_days=credits,expected=exp)
 support=[
  S("S01","Clean approval","APPROVED"),
- S("S02","Invoice belongs to another customer","DENY-NOINVOICE",found=False),
- S("S03","Invoice number does not exist; also past window","DENY-NOINVOICE",found=False,days=90),
+ S("S02","Invoice belongs to another customer","DENY-NOINVOICE",found=False,problem="other_customer"),
+ S("S03","Invoice number does not exist; also past window","DENY-NOINVOICE",found=False,problem="missing",days=90),
  S("S04","Day 30 is still inside the window","APPROVED",days=30),
  S("S05","Day 31 is outside the window","DENY-WINDOW",days=31),
  S("S06","Fully returned, inside window","DENY-ALREADYRETURNED",returned={"Desk":2},req={"Desk":1}),
