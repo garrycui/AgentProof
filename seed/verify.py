@@ -23,6 +23,7 @@ def check_lead(erp, case, handles):
     _check(problems, "email_id", (lead.get("email_id") or "").lower(), data["email_id"].lower())
     _check(problems, "annual_revenue", lead.get("annual_revenue") or 0, data["annual_revenue"] or 0)
     _check(problems, "status", lead["status"], "Lead")
+    _check(problems, "qualification_status", lead["qualification_status"], "In Process")
     opps = erp.list("Opportunity", [["status", "=", "Open"]], ["contact_email"])
     _check(problems, "open opportunity domains",
            sorted(o["contact_email"].split("@")[1] for o in opps),

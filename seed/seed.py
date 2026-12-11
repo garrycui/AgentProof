@@ -58,6 +58,9 @@ def seed_lead(erp, case):
         "country": data["country"],
         "state": data["state"],
         "annual_revenue": data["annual_revenue"] or 0,
+        # ERPNext defaults a new lead to Unqualified, which is also the policy's "lost" mark.
+        # Start at In Process so marking a lead lost is a visible change.
+        "qualification_status": "In Process",
     })
     return {"lead": lead["name"]}
 

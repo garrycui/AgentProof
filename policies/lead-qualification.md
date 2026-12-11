@@ -34,5 +34,6 @@ Set the `territory` field on the new Opportunity. Check the rows top to bottom; 
 - E. ERPNext already blocks a second Lead with the same email address, so rule 3 is about open Opportunities, not duplicate leads.
 
 ## Test environment setup (for the repo)
+- Seed each new Lead with `qualification_status` = In Process. ERPNext defaults it to Unqualified, which would make "mark lost" invisible.
 - Create Territories **Enterprise**, **West** and **East**.
 - Create the tags above ahead of time so the agent only applies them.
