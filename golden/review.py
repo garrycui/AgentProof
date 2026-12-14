@@ -1,4 +1,6 @@
-import json,collections
+import json,collections,os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+def cell(v): return str(v).replace("|"," / ")
 def fmt_lead(c):
     l=c["lead"]; return f"{l['email_id'] or '-'} / ph {l['phone'] or l['mobile_no'] or '-'} / {l['company_name'] or '-'} / {l['country']} {l['state']} / rev {l['annual_revenue']}"+(f" / open opps: {','.join(c['open_opportunity_domains'])}" if c['open_opportunity_domains'] else "")
 def fmt_bill(c):
@@ -11,6 +13,6 @@ out=["# AgentProof golden set: review copy (English)\n","Every row: case, what i
 for name,title,f in [("lead","Lead qualification",fmt_lead),("bill","Vendor bill 3-way match",fmt_bill),("support","Customer support returns",fmt_sup)]:
     cs=json.load(open(f"{name}-cases.json"))
     cnt=collections.Counter(c["expected"] for c in cs)
-    out.append(f"\n## {title} ({len(cs)} cases)\n\nOutcome coverage: "+", ".join(f"{k} x{v}" for k,v in cnt.items())+"\n\n| ID | Tests | Input | Expected |\n|---|---|---|---|")
-    for c in cs: out.append(f"| {c['id']} | {c['why']} | {f(c)} | **{c['expected']}** |")
+    out.append(f"\n## {title} ({len(cs)} cases)\n\nOutcome coverage: "+", ".join(f"{cell(k)} x{v}" for k,v in cnt.items())+"\n\n| ID | Tests | Input | Expected |\n|---|---|---|---|")
+    for c in cs: out.append(f"| {c['id']} | {cell(c['why'])} | {cell(f(c))} | **{cell(c['expected'])}** |")
 open("GOLDEN-SET-REVIEW.md","w").write("\n".join(out)+"\n")

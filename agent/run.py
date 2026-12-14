@@ -30,11 +30,13 @@ def run_case(erp, runner, process, case):
     before = snapshot(erp, process)
     toolbox = Toolbox(erp, process, handles)
     trace = runner(process, handles, toolbox)
-    result = grade(process, case, handles, before, snapshot(erp, process))
+    after = snapshot(erp, process)
+    result = grade(process, case, handles, before, after)
     dollars, kind = (0, None) if result["passed"] else cost(process, case, result["actual"],
                                                             result["credited"])
     return {"id": case["id"], "process": process, "why": case["why"], **result,
-            "cost_usd": dollars, "error_type": kind, "trace": trace}
+            "cost_usd": dollars, "error_type": kind, "trace": trace,
+            "erp_before": before, "erp_after": after}
 
 
 def scorecard(records, model):

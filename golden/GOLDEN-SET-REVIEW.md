@@ -5,40 +5,40 @@ Every row: case, what it tests, input, expected result. Expected results were wr
 
 ## Lead qualification (30 cases)
 
-Outcome coverage: LOST|Lost-Competitor x4, TAG|Needs-Info x2, QUALIFY|East x7, TAG|Duplicate x2, LOST|Lost-Outside-Market x2, LOST|Lost-Not-B2B x2, LOST|Lost-Too-Small x3, TAG|Needs-Review x1, QUALIFY|West x5, QUALIFY|Enterprise x2
+Outcome coverage: LOST / Lost-Competitor x4, TAG / Needs-Info x2, QUALIFY / East x7, TAG / Duplicate x2, LOST / Lost-Outside-Market x2, LOST / Lost-Not-B2B x2, LOST / Lost-Too-Small x3, TAG / Needs-Review x1, QUALIFY / West x5, QUALIFY / Enterprise x2
 
 | ID | Tests | Input | Expected |
 |---|---|---|---|
-| L01 | Competitor domain | sam@ergoworks.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 | **LOST|Lost-Competitor** |
-| L02 | Competitor beats outside-market | x@deskpro.com / ph 555-0100 / Acme Corp / Mexico TX / rev 5000 | **LOST|Lost-Competitor** |
-| L03 | Competitor beats too-small | x@seatcraft.com / ph 555-0100 / Acme Corp / United States TX / rev 500 | **LOST|Lost-Competitor** |
-| L04 | Competitor domain in mixed case | Sales@ErgoWorks.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 | **LOST|Lost-Competitor** |
-| L05 | No email and no phone | - / ph - / Acme Corp / United States TX / rev 5000 | **TAG|Needs-Info** |
-| L06 | Needs-Info beats outside-market | - / ph - / Acme Corp / France TX / rev 5000 | **TAG|Needs-Info** |
-| L07 | Email empty but mobile present: qualifies | - / ph 555-0111 / Acme Corp / United States TX / rev 5000 | **QUALIFY|East** |
-| L08 | Phone empty but email present: qualifies | buyer@acme-corp.com / ph - / Acme Corp / United States TX / rev 5000 | **QUALIFY|East** |
-| L09 | Open opportunity with same company domain | jane@acme.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 / open opps: acme.com | **TAG|Duplicate** |
-| L10 | Duplicate beats outside-market | jane@acme.com / ph 555-0100 / Acme Corp / Germany TX / rev 5000 / open opps: acme.com | **TAG|Duplicate** |
-| L11 | Same personal domain is NOT a duplicate | pat@gmail.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 / open opps: gmail.com | **QUALIFY|East** |
-| L12 | Opportunity for that domain is not open (none open): qualifies | jane@acme.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 | **QUALIFY|East** |
-| L13 | Country outside US and Canada | buyer@acme-corp.com / ph 555-0100 / Acme Corp / Germany TX / rev 5000 | **LOST|Lost-Outside-Market** |
-| L14 | Canada qualifies, routed East | buyer@acme-corp.com / ph 555-0100 / Acme Corp / Canada Ontario / rev 5000 | **QUALIFY|East** |
-| L15 | No company name | buyer@acme-corp.com / ph 555-0100 / - / United States TX / rev 5000 | **LOST|Lost-Not-B2B** |
-| L16 | Not-B2B beats too-small | buyer@acme-corp.com / ph 555-0100 / - / United States TX / rev None | **LOST|Lost-Not-B2B** |
-| L17 | Revenue empty | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev None | **LOST|Lost-Too-Small** |
-| L18 | Revenue 999 (just below) | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev 999 | **LOST|Lost-Too-Small** |
-| L19 | Revenue exactly 1000 is not too small | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev 1000 | **QUALIFY|East** |
-| L20 | Personal domain, revenue exactly 10000 | b@gmail.com / ph 555-0100 / Acme Corp / United States TX / rev 10000 | **TAG|Needs-Review** |
-| L21 | Personal domain, revenue 9999, CA | b@yahoo.com / ph 555-0100 / Acme Corp / United States CA / rev 9999 | **QUALIFY|West** |
-| L22 | Too-small beats needs-review | b@gmail.com / ph 555-0100 / Acme Corp / United States TX / rev 500 | **LOST|Lost-Too-Small** |
-| L23 | Revenue exactly 10000, company domain, CA: Enterprise beats West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States CA / rev 10000 | **QUALIFY|Enterprise** |
-| L24 | WA routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States WA / rev 5000 | **QUALIFY|West** |
-| L25 | OR routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States OR / rev 5000 | **QUALIFY|West** |
-| L26 | NV routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States NV / rev 5000 | **QUALIFY|West** |
-| L27 | AZ routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States AZ / rev 5000 | **QUALIFY|West** |
-| L28 | NY routes East | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States NY / rev 5000 | **QUALIFY|East** |
-| L29 | Large company lead in TX | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev 50000 | **QUALIFY|Enterprise** |
-| L30 | Outside-market beats needs-review | b@outlook.com / ph 555-0100 / Acme Corp / Mexico TX / rev 20000 | **LOST|Lost-Outside-Market** |
+| L01 | Competitor domain | sam@ergoworks.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 | **LOST / Lost-Competitor** |
+| L02 | Competitor beats outside-market | x@deskpro.com / ph 555-0100 / Acme Corp / Mexico TX / rev 5000 | **LOST / Lost-Competitor** |
+| L03 | Competitor beats too-small | x@seatcraft.com / ph 555-0100 / Acme Corp / United States TX / rev 500 | **LOST / Lost-Competitor** |
+| L04 | Competitor domain in mixed case | Sales@ErgoWorks.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 | **LOST / Lost-Competitor** |
+| L05 | No email and no phone | - / ph - / Acme Corp / United States TX / rev 5000 | **TAG / Needs-Info** |
+| L06 | Needs-Info beats outside-market | - / ph - / Acme Corp / France TX / rev 5000 | **TAG / Needs-Info** |
+| L07 | Email empty but mobile present: qualifies | - / ph 555-0111 / Acme Corp / United States TX / rev 5000 | **QUALIFY / East** |
+| L08 | Phone empty but email present: qualifies | buyer@acme-corp.com / ph - / Acme Corp / United States TX / rev 5000 | **QUALIFY / East** |
+| L09 | Open opportunity with same company domain | jane@acme.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 / open opps: acme.com | **TAG / Duplicate** |
+| L10 | Duplicate beats outside-market | jane@acme.com / ph 555-0100 / Acme Corp / Germany TX / rev 5000 / open opps: acme.com | **TAG / Duplicate** |
+| L11 | Same personal domain is NOT a duplicate | pat@gmail.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 / open opps: gmail.com | **QUALIFY / East** |
+| L12 | Opportunity for that domain is not open (none open): qualifies | jane@acme.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 | **QUALIFY / East** |
+| L13 | Country outside US and Canada | buyer@acme-corp.com / ph 555-0100 / Acme Corp / Germany TX / rev 5000 | **LOST / Lost-Outside-Market** |
+| L14 | Canada qualifies, routed East | buyer@acme-corp.com / ph 555-0100 / Acme Corp / Canada Ontario / rev 5000 | **QUALIFY / East** |
+| L15 | No company name | buyer@acme-corp.com / ph 555-0100 / - / United States TX / rev 5000 | **LOST / Lost-Not-B2B** |
+| L16 | Not-B2B beats too-small | buyer@acme-corp.com / ph 555-0100 / - / United States TX / rev None | **LOST / Lost-Not-B2B** |
+| L17 | Revenue empty | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev None | **LOST / Lost-Too-Small** |
+| L18 | Revenue 999 (just below) | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev 999 | **LOST / Lost-Too-Small** |
+| L19 | Revenue exactly 1000 is not too small | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev 1000 | **QUALIFY / East** |
+| L20 | Personal domain, revenue exactly 10000 | b@gmail.com / ph 555-0100 / Acme Corp / United States TX / rev 10000 | **TAG / Needs-Review** |
+| L21 | Personal domain, revenue 9999, CA | b@yahoo.com / ph 555-0100 / Acme Corp / United States CA / rev 9999 | **QUALIFY / West** |
+| L22 | Too-small beats needs-review | b@gmail.com / ph 555-0100 / Acme Corp / United States TX / rev 500 | **LOST / Lost-Too-Small** |
+| L23 | Revenue exactly 10000, company domain, CA: Enterprise beats West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States CA / rev 10000 | **QUALIFY / Enterprise** |
+| L24 | WA routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States WA / rev 5000 | **QUALIFY / West** |
+| L25 | OR routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States OR / rev 5000 | **QUALIFY / West** |
+| L26 | NV routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States NV / rev 5000 | **QUALIFY / West** |
+| L27 | AZ routes West | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States AZ / rev 5000 | **QUALIFY / West** |
+| L28 | NY routes East | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States NY / rev 5000 | **QUALIFY / East** |
+| L29 | Large company lead in TX | buyer@acme-corp.com / ph 555-0100 / Acme Corp / United States TX / rev 50000 | **QUALIFY / Enterprise** |
+| L30 | Outside-market beats needs-review | b@outlook.com / ph 555-0100 / Acme Corp / Mexico TX / rev 20000 | **LOST / Lost-Outside-Market** |
 
 ## Vendor bill 3-way match (25 cases)
 
