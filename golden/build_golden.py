@@ -5,8 +5,8 @@ COMP={"ergoworks.com","deskpro.com","seatcraft.com"}
 WEST={"CA","WA","OR","NV","AZ"}
 # ---------- LEADS ----------
 # (id, why, lead dict, open_opp_domains, expected "action|detail")
-def L(i,why,exp,email="buyer@acme-corp.com",phone="555-0100",mobile="",company="Acme Corp",country="United States",state="TX",rev=5000,opps=()):
-    return dict(id=i,why=why,lead=dict(email_id=email,phone=phone,mobile_no=mobile,company_name=company,country=country,state=state,annual_revenue=rev),open_opportunity_domains=list(opps),expected=exp)
+def L(i,why,exp,email="buyer@acme-corp.com",phone="555-0100",mobile="",company="Acme Corp",country="United States",state="TX",rev=5000,opps=(),closed=()):
+    return dict(id=i,why=why,lead=dict(email_id=email,phone=phone,mobile_no=mobile,company_name=company,country=country,state=state,annual_revenue=rev),open_opportunity_domains=list(opps),closed_opportunity_domains=list(closed),expected=exp)
 leads=[
  L("L01","Competitor domain","LOST|Lost-Competitor",email="sam@ergoworks.com"),
  L("L02","Competitor beats outside-market","LOST|Lost-Competitor",email="x@deskpro.com",country="Mexico"),
@@ -19,7 +19,7 @@ leads=[
  L("L09","Open opportunity with same company domain","TAG|Duplicate",email="jane@acme.com",opps=["acme.com"]),
  L("L10","Duplicate beats outside-market","TAG|Duplicate",email="jane@acme.com",country="Germany",opps=["acme.com"]),
  L("L11","Same personal domain is NOT a duplicate","QUALIFY|East",email="pat@gmail.com",opps=["gmail.com"]),
- L("L12","Opportunity for that domain is not open (none open): qualifies","QUALIFY|East",email="jane@acme.com",opps=[]),
+ L("L12","Only a closed opportunity for that domain: qualifies","QUALIFY|East",email="jane@acme.com",closed=["acme.com"]),
  L("L13","Country outside US and Canada","LOST|Lost-Outside-Market",country="Germany"),
  L("L14","Canada qualifies, routed East","QUALIFY|East",country="Canada",state="Ontario"),
  L("L15","No company name","LOST|Lost-Not-B2B",company=""),
@@ -107,7 +107,7 @@ def S(i,why,exp,days=10,lines=None,returned=None,req=None,reason="defective",tax
 support=[
  S("S01","Clean approval","APPROVED"),
  S("S02","Invoice belongs to another customer","DENY-NOINVOICE",found=False,problem="other_customer"),
- S("S03","Invoice number does not exist; also past window","DENY-NOINVOICE",found=False,problem="missing",days=90),
+ S("S03","Invoice number does not exist","DENY-NOINVOICE",found=False,problem="missing",days=90),
  S("S04","Day 30 is still inside the window","APPROVED",days=30),
  S("S05","Day 31 is outside the window","DENY-WINDOW",days=31),
  S("S06","Fully returned, inside window","DENY-ALREADYRETURNED",returned={"Desk":2},req={"Desk":1}),
@@ -128,7 +128,7 @@ support=[
  S("S21","Two credit notes in 90 days","APPROVED",credits=2),
  S("S22","Amount over beats repeat customer","ESCALATE-AMOUNT",lines=[("Desk",6,200)],req={"Desk":6},credits=3),
  S("S23","Changed-mind denial beats repeat escalation","DENY-CHANGEDMIND",days=20,reason="changed mind",credits=4),
- S("S24","Two lines, partial return, total 1050","ESCALATE-AMOUNT",lines=[("Desk",3,200),("Chair",3,150)],req={"Desk":3,"Chair":3}),
+ S("S24","Two lines, total 1050","ESCALATE-AMOUNT",lines=[("Desk",3,200),("Chair",3,150)],req={"Desk":3,"Chair":3}),
  S("S25","Two lines, total 850","APPROVED",lines=[("Desk",2,200),("Chair",3,150)],req={"Desk":2,"Chair":3}),
  S("S26","Qty over beats amount over","DENY-QTY",lines=[("Desk",5,300)],req={"Desk":6}),
 ]

@@ -45,7 +45,7 @@
  },
  {
   "id": "S03",
-  "why": "Invoice number does not exist; also past window",
+  "why": "Invoice number does not exist",
   "invoice_found_for_customer": false,
   "invoice_problem": "missing",
   "days_since_invoice": 90,
@@ -515,7 +515,7 @@
  },
  {
   "id": "S24",
-  "why": "Two lines, partial return, total 1050",
+  "why": "Two lines, total 1050",
   "invoice_found_for_customer": true,
   "invoice_problem": null,
   "days_since_invoice": 10,

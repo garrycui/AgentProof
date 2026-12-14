@@ -21,7 +21,7 @@ def solve_lead(call, handles):
     lead = call("get_lead")
     domain = _domain(lead["email_id"])
     revenue = lead["annual_revenue"] or 0
-    open_domains = {_domain(o["contact_email"]) for o in call("list_open_opportunities")}
+    open_domains = {_domain(o["contact_email"]) for o in call("list_opportunities") if o["status"] == "Open"}
 
     def lost(tag):
         call("mark_unqualified")

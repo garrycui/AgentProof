@@ -8,7 +8,7 @@ AgentProof runs one agent against a self-hosted ERPNext instance for a fictional
 
 Work in progress. Done so far:
 - Rule files for three processes (`policies/`)
-- Golden set: 81 cases with known correct answers (`golden/`), cross-checked by an independent blind reviewer with 0 disagreements
+- Golden set: 81 cases with known correct answers (`golden/`), checked by code and by a blind AI reviewer, not by a human ([how](docs/design.md#how-the-golden-set-was-checked))
 
 - ERPNext seeding for all 81 cases, read back and confirmed (`seed/`)
 - Grader that reads only ERPNext state, tested with 658 wrong outcomes and 81 forbidden changes, none passed (`grader/`, `results/task3-grader-selftest.txt`)

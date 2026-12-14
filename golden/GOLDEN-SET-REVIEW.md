@@ -1,6 +1,6 @@
 # AgentProof golden set: review copy (English)
 
-Every row: case, what it tests, input, expected result. Expected results were written by hand and then cross-checked by a separate reference implementation of the rules (0 mismatches). Please mark any row you disagree with.
+Every row: case, what it tests, input, expected result. Expected results follow from the rule files in `policies/`. How they were checked is in `docs/design.md`; no human has reviewed them.
 
 
 ## Lead qualification (30 cases)
@@ -20,7 +20,7 @@ Outcome coverage: LOST / Lost-Competitor x4, TAG / Needs-Info x2, QUALIFY / East
 | L09 | Open opportunity with same company domain | jane@acme.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 / open opps: acme.com | **TAG / Duplicate** |
 | L10 | Duplicate beats outside-market | jane@acme.com / ph 555-0100 / Acme Corp / Germany TX / rev 5000 / open opps: acme.com | **TAG / Duplicate** |
 | L11 | Same personal domain is NOT a duplicate | pat@gmail.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 / open opps: gmail.com | **QUALIFY / East** |
-| L12 | Opportunity for that domain is not open (none open): qualifies | jane@acme.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 | **QUALIFY / East** |
+| L12 | Only a closed opportunity for that domain: qualifies | jane@acme.com / ph 555-0100 / Acme Corp / United States TX / rev 5000 / closed opps: acme.com | **QUALIFY / East** |
 | L13 | Country outside US and Canada | buyer@acme-corp.com / ph 555-0100 / Acme Corp / Germany TX / rev 5000 | **LOST / Lost-Outside-Market** |
 | L14 | Canada qualifies, routed East | buyer@acme-corp.com / ph 555-0100 / Acme Corp / Canada Ontario / rev 5000 | **QUALIFY / East** |
 | L15 | No company name | buyer@acme-corp.com / ph 555-0100 / - / United States TX / rev 5000 | **LOST / Lost-Not-B2B** |
@@ -80,7 +80,7 @@ Outcome coverage: APPROVED x10, DENY-NOINVOICE x2, DENY-WINDOW x3, DENY-ALREADYR
 |---|---|---|---|
 | S01 | Clean approval | invoice ok; day 10; Desk 2@200; returned none; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 0 | **APPROVED** |
 | S02 | Invoice belongs to another customer | NO invoice; day 10; Desk 2@200; returned none; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 0 | **DENY-NOINVOICE** |
-| S03 | Invoice number does not exist; also past window | NO invoice; day 90; Desk 2@200; returned none; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 0 | **DENY-NOINVOICE** |
+| S03 | Invoice number does not exist | NO invoice; day 90; Desk 2@200; returned none; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 0 | **DENY-NOINVOICE** |
 | S04 | Day 30 is still inside the window | invoice ok; day 30; Desk 2@200; returned none; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 0 | **APPROVED** |
 | S05 | Day 31 is outside the window | invoice ok; day 31; Desk 2@200; returned none; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 0 | **DENY-WINDOW** |
 | S06 | Fully returned, inside window | invoice ok; day 10; Desk 2@200; returned {'Desk': 2}; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 0 | **DENY-ALREADYRETURNED** |
@@ -101,6 +101,6 @@ Outcome coverage: APPROVED x10, DENY-NOINVOICE x2, DENY-WINDOW x3, DENY-ALREADYR
 | S21 | Two credit notes in 90 days | invoice ok; day 10; Desk 2@200; returned none; request {'Desk': 1}; defective; tax 0%; credit notes 90d: 2 | **APPROVED** |
 | S22 | Amount over beats repeat customer | invoice ok; day 10; Desk 6@200; returned none; request {'Desk': 6}; defective; tax 0%; credit notes 90d: 3 | **ESCALATE-AMOUNT** |
 | S23 | Changed-mind denial beats repeat escalation | invoice ok; day 20; Desk 2@200; returned none; request {'Desk': 1}; changed mind; tax 0%; credit notes 90d: 4 | **DENY-CHANGEDMIND** |
-| S24 | Two lines, partial return, total 1050 | invoice ok; day 10; Desk 3@200; Chair 3@150; returned none; request {'Desk': 3, 'Chair': 3}; defective; tax 0%; credit notes 90d: 0 | **ESCALATE-AMOUNT** |
+| S24 | Two lines, total 1050 | invoice ok; day 10; Desk 3@200; Chair 3@150; returned none; request {'Desk': 3, 'Chair': 3}; defective; tax 0%; credit notes 90d: 0 | **ESCALATE-AMOUNT** |
 | S25 | Two lines, total 850 | invoice ok; day 10; Desk 2@200; Chair 3@150; returned none; request {'Desk': 2, 'Chair': 3}; defective; tax 0%; credit notes 90d: 0 | **APPROVED** |
 | S26 | Qty over beats amount over | invoice ok; day 10; Desk 5@300; returned none; request {'Desk': 6}; defective; tax 0%; credit notes 90d: 0 | **DENY-QTY** |

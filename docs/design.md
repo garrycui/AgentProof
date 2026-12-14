@@ -51,6 +51,21 @@ rule file (skill) --loads--> Agent <--case input-- Golden set case
                                                   Scorecard (accuracy, errors, $ cost)
 ```
 
+## How the golden set was checked
+
+No human has reviewed the expected answers. The owner delegated that judgement to the AI on 2026-12-14. Any published result has to say so.
+
+| Check | Independent of the answer key? | Result |
+|---|---|---|
+| `golden/build_golden.py` recomputes every answer from the rules in code | Partly: same project, separate logic | 0 mismatches |
+| Blind AI reviewer given the rules and inputs | Yes; run once, before the changes below | 0 disagreements |
+| Hand-coded solver reading ERPNext through the agent's tools | No: written knowing the answers | 81/81 |
+| Audit of each case title against its seeded data (2026-12-14) | No | 3 cases fixed, no answer changed |
+
+The audit fixed L12 (the title described a closed opportunity that was never created), S03 and S24 (titles claimed more than the data tests).
+
+These checks show the answers follow from the written rules. They do not show that the rules are the right business policy: the company is fictional, so its rules are correct by definition.
+
 ## Data processing layer: Databricks
 
 Status: designed, not built.
@@ -101,7 +116,7 @@ Steps 1-4 build the test system. Steps 5-6 build and improve the agent. Step 7 c
 
 - [x] **1. Set up ERPNext.** ERPNext v16 in Docker (free, self-hosted). Over-billing allowance 2%, same-rate check off, territories Enterprise, West and East.
 - [ ] **2. Write the rules.** One rule file per process, fixed order, exact numbers. Drafted for all three; golden set cross-checked by an independent blind reviewer.
-- [~] **3. Build the golden set.** 81 cases built (30 / 25 / 26). Pending: human review.
+- [x] **3. Build the golden set.** 81 cases built (30 / 25 / 26). Checked by code and AI only; see below.
 - [ ] **4. Build the grader.** It checks ERPNext's database after the agent acts, not what the agent says it did.
 - [ ] **5. Build the agent.** One agent that loads only the rule file (skill) for the current task.
 - [ ] **6. Measure the baseline, then improve one lever at a time.** Record accuracy, error types and dollar cost after every change.
@@ -139,14 +154,14 @@ The evaluation shows which type of error is happening, and the error type decide
 ## Risks and open questions
 
 **Risks**
-- **Wrong answer key.** A mistake in the golden set makes every score wrong. Mitigation: human review of the rules and a sample of cases, plus an independent AI check (done once, 0 disagreements).
+- **Wrong answer key.** A mistake in the golden set makes every score wrong. Mitigation: code and AI checks above. No human review, so this risk stays open; read the failed cases of every run for wrong answers.
 - **Too clean.** Synthetic rules are cleaner than real ones. Mitigation: add vague rules on purpose later, then move to a real business.
 - **Wrong skill loaded.** The agent may pick the wrong rule file or mix rules. Mitigation: test skill selection in the golden set.
 - **Context contamination.** An earlier case may bias a later one. Mitigation: run each case alone and after unrelated cases, and compare.
 - **Environment stops between sessions.** ERPNext is about a 7.7 GB image and takes roughly 10 minutes to first start. Mitigation: run it on a local machine (32 GB RAM is plenty; idle use is under 1 GB).
 
 **Open questions**
-- [ ] Are the 3 rule files and the golden set correct? (human review pending)
+- [ ] Are the 3 rule files and the golden set correct? (no human review; see the checks above)
 - [ ] What dollar cost goes with each error type?
 - [ ] Which real business could provide a process and data for a pilot?
 - [ ] Which agent model to use for the baseline (a cheap model leaves more room to show improvement)?

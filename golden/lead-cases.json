@@ -12,6 +12,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Competitor"
  },
  {
@@ -27,6 +28,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Competitor"
  },
  {
@@ -42,6 +44,7 @@
    "annual_revenue": 500
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Competitor"
  },
  {
@@ -57,6 +60,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Competitor"
  },
  {
@@ -72,6 +76,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "TAG|Needs-Info"
  },
  {
@@ -87,6 +92,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "TAG|Needs-Info"
  },
  {
@@ -102,6 +108,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|East"
  },
  {
@@ -117,6 +124,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|East"
  },
  {
@@ -134,6 +142,7 @@
   "open_opportunity_domains": [
    "acme.com"
   ],
+  "closed_opportunity_domains": [],
   "expected": "TAG|Duplicate"
  },
  {
@@ -151,6 +160,7 @@
   "open_opportunity_domains": [
    "acme.com"
   ],
+  "closed_opportunity_domains": [],
   "expected": "TAG|Duplicate"
  },
  {
@@ -168,11 +178,12 @@
   "open_opportunity_domains": [
    "gmail.com"
   ],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|East"
  },
  {
   "id": "L12",
-  "why": "Opportunity for that domain is not open (none open): qualifies",
+  "why": "Only a closed opportunity for that domain: qualifies",
   "lead": {
    "email_id": "jane@acme.com",
    "phone": "555-0100",
@@ -183,6 +194,9 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [
+   "acme.com"
+  ],
   "expected": "QUALIFY|East"
  },
  {
@@ -198,6 +212,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Outside-Market"
  },
  {
@@ -213,6 +228,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|East"
  },
  {
@@ -228,6 +244,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Not-B2B"
  },
  {
@@ -243,6 +260,7 @@
    "annual_revenue": null
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Not-B2B"
  },
  {
@@ -258,6 +276,7 @@
    "annual_revenue": null
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Too-Small"
  },
  {
@@ -273,6 +292,7 @@
    "annual_revenue": 999
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Too-Small"
  },
  {
@@ -288,6 +308,7 @@
    "annual_revenue": 1000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|East"
  },
  {
@@ -303,6 +324,7 @@
    "annual_revenue": 10000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "TAG|Needs-Review"
  },
  {
@@ -318,6 +340,7 @@
    "annual_revenue": 9999
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|West"
  },
  {
@@ -333,6 +356,7 @@
    "annual_revenue": 500
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Too-Small"
  },
  {
@@ -348,6 +372,7 @@
    "annual_revenue": 10000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|Enterprise"
  },
  {
@@ -363,6 +388,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|West"
  },
  {
@@ -378,6 +404,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|West"
  },
  {
@@ -393,6 +420,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|West"
  },
  {
@@ -408,6 +436,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|West"
  },
  {
@@ -423,6 +452,7 @@
    "annual_revenue": 5000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|East"
  },
  {
@@ -438,6 +468,7 @@
    "annual_revenue": 50000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "QUALIFY|Enterprise"
  },
  {
@@ -453,6 +484,7 @@
    "annual_revenue": 20000
   },
   "open_opportunity_domains": [],
+  "closed_opportunity_domains": [],
   "expected": "LOST|Lost-Outside-Market"
  }
 ]

@@ -43,11 +43,13 @@ def ensure_masters(erp):
 
 # ---------- leads ----------
 def seed_lead(erp, case):
-    for domain in case["open_opportunity_domains"]:
+    existing = ([(d, "Open") for d in case["open_opportunity_domains"]]
+                + [(d, "Closed") for d in case["closed_opportunity_domains"]])
+    for domain, status in existing:
         other = erp.insert("Lead", {"first_name": "Existing", "company_name": "Existing Account",
                                     "email_id": f"contact@{domain}", "country": "United States"})
         erp.insert("Opportunity", {"opportunity_from": "Lead", "party_name": other["name"],
-                                   "company": COMPANY, "contact_email": f"contact@{domain}"})
+                                   "company": COMPANY, "contact_email": f"contact@{domain}", "status": status})
     data = case["lead"]
     lead = erp.insert("Lead", {
         "first_name": "Jordan",

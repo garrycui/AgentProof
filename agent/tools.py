@@ -28,7 +28,7 @@ def choice(*values):
 SPECS = {
     "lead": [
         tool("get_lead", "Read the lead you are processing."),
-        tool("list_open_opportunities", "List all open Opportunities with their contact email."),
+        tool("list_opportunities", "List all Opportunities with their status and contact email."),
         tool("add_tag", "Add a tag to this lead.", {"tag": choice(*LOST_TAGS, *HELD_TAGS)}),
         tool("mark_unqualified", "Set this lead's qualification_status to Unqualified."),
         tool("create_opportunity", "Convert this lead to an Opportunity in a territory.",
@@ -83,9 +83,8 @@ class Toolbox:
                     "company_name", "email_id", "phone", "mobile_no", "country", "state",
                     "annual_revenue")
 
-    def list_open_opportunities(self):
-        return self.erp.list("Opportunity", [["status", "=", "Open"]],
-                             ["name", "party_name", "contact_email"])
+    def list_opportunities(self):
+        return self.erp.list("Opportunity", fields=["name", "status", "party_name", "contact_email"])
 
     def mark_unqualified(self):
         self.erp.update("Lead", self.handles["lead"], {"qualification_status": "Unqualified"})
