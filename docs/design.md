@@ -51,6 +51,50 @@ rule file (skill) --loads--> Agent <--case input-- Golden set case
                                                   Scorecard (accuracy, errors, $ cost)
 ```
 
+## Data processing layer: Databricks
+
+Status: designed, not built.
+
+Databricks sits after grading. It processes what runs produce and is never in the decision path: the agent and the grader do not read from it, so it cannot change an accuracy number. The lab still runs and scores without it.
+
+```
+ERPNext --state--> Grader --> results/ (JSON, on this machine)
+                                 |
+                      upload script (pushes files)
+                                 v
+              Databricks: bronze (raw files) -> silver (one row per case, per tool call)
+                          -> gold (accuracy, error types, $ cost per run) -> dashboard
+```
+
+| Input | Content | Used for |
+|---|---|---|
+| ERPNext extracts | Records before and after each case (the run must start saving them) | Explain a failure; count unallowed changes |
+| Agent decision logs | Tool calls, tool results, final reply, tokens, model, date | Error analysis; F1 (drift by position) and F2 (false completion) |
+| Accuracy metrics | Pass or fail, expected and actual outcome, error type, dollar cost | Compare runs and levers |
+
+Rules:
+- **Push, not pull.** ERPNext runs on `localhost`, so Databricks cannot reach it. A local script uploads files.
+- **One source of truth.** The local grader decides pass or fail. Gold tables must match the local scorecard exactly, or the upload is wrong.
+- **Synthetic data only.** No credentials, `.env` contents or real customer data are uploaded.
+
+### Edition and cost
+
+| | Free Edition | Paid workspace |
+|---|---|---|
+| Price | No charge | Usage-based; not estimated here |
+| Use | Non-commercial only | Commercial use allowed |
+| Compute | Serverless only; one 2X-Small SQL warehouse; up to 5 concurrent job tasks | Configurable |
+| Limits | Over quota, compute stops for the day (in extreme cases, the month); outbound internet restricted to trusted domains | Per account and plan |
+| Support | No SLA | Per contract |
+
+Choice: Free Edition. A pilot with a real business counts as commercial use and would need a paid workspace. Source: [Free Edition limitations](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations), last updated 2026-11-16, read 2026-12-14.
+
+Setup: a Free Edition account, a Unity Catalog volume for the uploaded files, and a way for the upload script to sign in. The limitations page does not say which tokens or APIs Free Edition offers, so this is the first thing to check. Manual file upload in the web UI is the fallback.
+
+### What it does not give
+
+It does not improve accuracy, and 81 cases do not need it: the local scorecard already answers the baseline questions. It adds an account, a sign-in, an upload script and a second copy of the numbers. Its value is practice with a production-style data stack and history across many runs. It is built after the baseline, and the baseline does not wait for it.
+
 ## Build steps
 
 Steps 1-4 build the test system. Steps 5-6 build and improve the agent. Step 7 connects the full chain. Step 8 stress-tests long-run behavior and is the core of the project. Step 9 publishes the repository and the LinkedIn post.
@@ -73,6 +117,7 @@ Steps 1-4 build the test system. Steps 5-6 build and improve the agent. Step 7 c
 | Agent structure | One agent that loads skills | Fewer handoffs, one trace to debug; split into multiple agents only where a measured problem requires it |
 | Context | Code decides what each step sees | Fresh context per case and only structured facts between steps, so old cases cannot bias new ones |
 | Grading | Check the system's final state | Agents report success even when the action failed |
+| Data processing | Databricks Free Edition, after grading only | Analysis across runs without touching the decision path; not needed for the accuracy numbers |
 | Error scoring | Weighted by dollar cost | Paying a wrong bill costs far more than holding a good one |
 | Starting scope | 3 processes: sales, finance and customer support | Finish three properly before expanding the chain |
 | Rules | Fixed order, exact thresholds | Each case needs exactly one correct answer to measure accuracy |
